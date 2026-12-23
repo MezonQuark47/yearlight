@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yearlight</title>
+    <meta
+      name="description"
+      content="Choose a day from the life of someone you miss. The light that left Earth that day is passing a real star tonight. Light it for them, and a hospice receives the gift."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-stage="ask">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <ul id="tags" aria-hidden="true"></ul>
+    <p id="home"><span id="home-text"></span></p>
+
+    <header>
+      <a class="brand" href="./">Yearlight</a>
+      <nav>
+        <a id="example" hidden>See an example</a>
+        <a href="hospice.html">For hospices</a>
+        <a href="about.html">How it works</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="ask">
+        <form id="question" novalidate>
+          <h1>Where is the light of <span id="date"></span> tonight?</h1>
+          <div id="pane" role="dialog" aria-label="Choose the date" inert></div>
+          <p>
+            Choose a day from the life of someone you miss. The light that left Earth that day is still travelling, and
+            tonight it is passing a real star.
+          </p>
+          <button id="find">Find that star</button>
+          <p class="trouble" role="alert"></p>
+        </form>
+        <p id="lit"></p>
+      </section>
+
+      <section id="travel">
+        <div>
+          <p id="when"></p>
+          <p id="far"></p>
+          <button type="button" class="quiet" id="skip">Skip the journey</button>
+        </div>
+      </section>
+
+      <section id="arrive">
+        <div>
+          <h2 id="headline"></h2>
+          <p id="facts"></p>
+          <p id="dates"></p>
+          <p id="back"></p>
+          <p class="actions">
+            <button type="button" id="light">Light this star</button>
+            <button type="button" class="quiet" id="again">Choose another day</button>
+          </p>
+          <div id="others">
+            <p>Rather a star you can find with your own eyes?</p>
+            <ul></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="write">
+        <form id="jacket" novalidate>
+          <p class="printed" id="jacket-star"></p>
+          <div id="inscription">
+            <label class="ink"><span>In memory of</span><input id="name" maxlength="40" autocomplete="off" spellcheck="false" /></label>
+            <label class="ink"><span>Words for the plate</span><textarea id="message" maxlength="140" rows="2" spellcheck="false"></textarea></label>
+          </div>
+          <fieldset id="gift">
+            <legend>Gift, in test lumens</legend>
+            <label><input type="radio" name="gift" value="10" /><span>10</span></label>
+            <label><input type="radio" name="gift" value="25" checked /><span>25</span></label>
+            <label><input type="radio" name="gift" value="100" /><span>100</span></label>
+            <label class="other"><input type="radio" name="gift" value="other" /><input id="other" inputmode="decimal" aria-label="Another amount" placeholder="other" autocomplete="off" /></label>
+          </fieldset>
+          <fieldset id="causes">
+            <legend>All of it goes to</legend>
+          </fieldset>
+          <fieldset>
+            <legend>Paid from</legend>
+            <label class="line"><input type="radio" name="payer" value="test" checked /><span>A test account, made for you on the spot</span></label>
+            <label class="line"><input type="radio" name="payer" value="wallet" /><span>My own wallet, Varial (once called Freighter)</span></label>
+          </fieldset>
+          <p class="actions">
+            <button>Light the star</button>
+            <button type="button" class="quiet" id="leave">Back</button>
+          </p>
+          <p class="trouble" role="alert"></p>
+          <p class="fine">
+            <span id="privacy">
+              Name and words travel only inside the private link you get next. The public ledger keeps a sealed print of
+              them that nobody can read.
+            </span>
+            This runs on Stellar's test network: no real money moves.
+          </p>
+        </form>
+      </section>
+
+      <section id="expose">
+        <p id="progress" role="status"></p>
+      </section>
+
+      <section id="room">
+        <div id="table">
+          <canvas id="plate" role="img"></canvas>
+          <ol id="strip" aria-label="All plates of this keepsake"></ol>
+        </div>
+        <div id="notes">
+          <p id="sample" hidden>An example for the demo. The person is invented.</p>
+          <h2 id="title"></h2>
+          <p id="given"></p>
+          <button type="button" id="copy-link">Copy the private link</button>
+          <p class="fine">It is the only way back to this plate. Keep it, and send it to those who should have it.</p>
+          <p class="more">
+            <button type="button" class="quiet" id="save">Save the plate as a picture</button>
+            <button type="button" class="quiet" id="calendar">Put the next five anniversaries in a calendar</button>
+          </p>
+          <form id="top-up" novalidate>
+            <p>
+              Add <input id="extra" value="10" inputmode="decimal" autocomplete="off" aria-label="Lumens to add" /> lumens
+              <button>Add</button>
+            </p>
+            <fieldset class="either" aria-label="Paid from">
+              from
+              <label><input type="radio" name="payer" value="test" checked />a test account</label>
+              or
+              <label><input type="radio" name="payer" value="wallet" />my own wallet</label>
+            </fieldset>
+            <p class="trouble" role="alert"></p>
+          </form>
+          <div id="ahead">
+            <p id="ahead-text"></p>
+            <button type="button" class="quiet" id="add-plate"></button>
+          </div>
+          <details>
+            <summary>This star has its own Stellar address</summary>
+            <p><code id="address"></code></p>
+            <p class="fine"><span id="address-text"></span> <button type="button" class="quiet" id="copy-address">Copy it</button></p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <div id="veil"></div>
+  </body>
+</html>

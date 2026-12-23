@@ -1,0 +1,1302 @@
+@import "@fontsource/noto-serif-display/300.css";
+@import "@fontsource/noto-serif-display/300-italic.css";
+@import "@fontsource/noto-serif-display/400.css";
+@import "@fontsource/noto-serif-display/400-italic.css";
+@import "@fontsource/noto-serif-display/500.css";
+@import "@fontsource/noto-serif-display/600.css";
+@import "@fontsource/licorice/400.css";
+
+:root {
+  --night: #05080f;
+  --glass: #d5dbd6;
+  --paper: #e4e6de;
+  --ink: #1b2a4a;
+  --emulsion: #14171a;
+  --flame: #ffc98a;
+  --dim: rgb(213 219 214 / 0.78);
+  --edge: clamp(28px, 5.4vw, 112px);
+  --type: "Noto Serif Display", serif;
+  --hand: "Licorice", "Noto Serif Display", serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--glass);
+  font: 400 clamp(17px, 1.07vw, 21px) / 1.5 var(--type);
+  overflow: hidden;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font: 300 clamp(44px, 5.6vw, 112px) / 1.12 var(--type);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(36px, 3.7vw, 72px);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(213 219 214 / 0.45);
+}
+
+a:hover {
+  color: var(--flame);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 4px;
+}
+
+/* Buttons are small panes of glass with the lamp behind them. */
+button {
+  padding: 13px 26px 14px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--glass);
+  color: var(--emulsion);
+  font: 500 1em/1.3 var(--type);
+  cursor: pointer;
+  box-shadow: 0 0 34px rgb(213 219 214 / 0.22);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+button:hover {
+  background: #fff3e2;
+  box-shadow: 0 0 54px rgb(255 201 138 / 0.5);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+button.quiet {
+  padding: 2px 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: underline 1px rgb(213 219 214 / 0.45);
+  text-underline-offset: 0.24em;
+}
+
+button.quiet:hover {
+  color: var(--flame);
+  text-decoration-color: currentColor;
+}
+
+.actions {
+  display: flex;
+  align-items: baseline;
+  gap: 30px;
+}
+
+.trouble {
+  color: var(--flame);
+}
+
+.trouble:empty {
+  display: none;
+}
+
+.fine {
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+
+/* The hairlines of this face need more weight in small print. */
+.fine,
+#pane p,
+#tags span,
+#home,
+#sample,
+legend,
+.ink span,
+.line small,
+.book th,
+.book small,
+details,
+article figure span,
+.credits p {
+  font-weight: 500;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.8s;
+}
+
+#sky.ready {
+  opacity: 1;
+}
+
+#veil {
+  position: fixed;
+  inset: 0;
+  background: #eef1ec;
+  opacity: 0;
+  pointer-events: none;
+}
+
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: clamp(18px, 3.4vh, 36px) var(--edge) 0;
+}
+
+header a {
+  text-decoration: none;
+}
+
+.brand {
+  font: 400 29px/1 var(--type);
+}
+
+nav {
+  display: flex;
+  gap: 34px;
+}
+
+/* One stage is on at a time; the others wait, invisible, in the same place. */
+[data-stage] main > section {
+  position: fixed;
+  inset: 0;
+  padding: 0 var(--edge);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0s 0.5s;
+}
+
+[data-stage="ask"] #ask,
+[data-stage="travel"] #travel,
+[data-stage="arrive"] #arrive,
+[data-stage="write"] #write,
+[data-stage="expose"] #expose,
+[data-stage="room"] #room {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s 0.25s, visibility 0s;
+}
+
+/* Real stars shine through the text otherwise. */
+#ask::before,
+#arrive::before {
+  content: "";
+  position: absolute;
+  inset: 0 40% 0 0;
+  background: linear-gradient(90deg, rgb(5 8 15 / 0.66) 55%, transparent);
+  mask-image: linear-gradient(transparent, #000 20% 62%, transparent 88%);
+}
+
+#arrive::before {
+  mask-image: none;
+}
+
+/* Ask */
+
+#question {
+  position: absolute;
+  top: 17vh;
+  max-width: min(56vw, 1060px);
+}
+
+#question p {
+  max-width: 31em;
+  margin: 3.4vh 0 3.8vh;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+
+#question .trouble {
+  margin: 2.4vh 0 0;
+  color: var(--flame);
+}
+
+#date {
+  white-space: nowrap;
+  color: var(--flame);
+}
+
+#date button {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-style: italic;
+  letter-spacing: inherit;
+  text-decoration: underline 1px rgb(255 201 138 / 0.5);
+  text-underline-offset: 0.17em;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+
+#date button:hover {
+  color: #ffdcb0;
+  text-decoration-color: currentColor;
+}
+
+/* The line drops, and the pane hangs from it. */
+#date button[aria-expanded="true"] {
+  text-decoration-color: transparent;
+}
+
+/* A pane of glass under the open word, with the sky out of focus behind it. */
+#pane {
+  --row: clamp(34px, 5.6vh, 50px);
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid;
+  border-image: linear-gradient(140deg, rgb(226 240 233 / 0.6), rgb(226 240 233 / 0.16) 30% 70%, rgb(226 240 233 / 0.5)) 1;
+  background: linear-gradient(115deg, rgb(213 230 222 / 0.16), rgb(213 230 222 / 0.05) 26% 58%, rgb(213 230 222 / 0.11) 58.2%, rgb(213 230 222 / 0.03));
+  backdrop-filter: blur(16px) saturate(1.3) brightness(0.8);
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 100%);
+  transition: opacity 0.25s, clip-path 0.25s, visibility 0s 0.25s;
+}
+
+#pane.open {
+  --glide: 0.45s cubic-bezier(0.3, 0.75, 0.2, 1);
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0);
+  transition: left var(--glide), top var(--glide), width var(--glide), height var(--glide), clip-path 0.4s ease-out, opacity 0.2s,
+    visibility 0s;
+}
+
+#pane::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--word);
+  width: var(--word-width);
+  height: 1px;
+  background: var(--flame);
+  box-shadow: 0 1px 18px 2px rgb(255 201 138 / 0.6);
+  transition: left 0.45s, width 0.45s;
+}
+
+#pane fieldset {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--cell));
+  padding: 16px 0 14px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+#pane .on {
+  visibility: inherit;
+  opacity: 1;
+  transition: opacity 0.2s, visibility 0s;
+}
+
+#pane .on label {
+  animation: come-out 0.5s backwards;
+}
+
+@keyframes come-out {
+  from {
+    opacity: 0;
+    color: #fff;
+    text-shadow: 0 0 16px #fff;
+  }
+}
+
+#pane .date {
+  --cell: 60px;
+}
+
+#pane .month {
+  --cell: 152px;
+}
+
+#pane .year {
+  --cell: 64px;
+  --row: clamp(27px, 4.4vh, 40px);
+}
+
+#pane label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--row);
+  font: 400 25px/1 var(--type);
+  cursor: pointer;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+#pane .year label {
+  font-size: 21px;
+}
+
+#pane small {
+  font-size: inherit;
+  opacity: 0.55;
+}
+
+#pane input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: inherit;
+}
+
+#pane label:hover {
+  color: var(--flame);
+  text-shadow: 0 0 20px rgb(255 201 138 / 0.95);
+}
+
+#pane label:has(:checked) {
+  color: var(--flame);
+  font-style: italic;
+}
+
+#pane label:has(:disabled) {
+  color: inherit;
+  opacity: 0.24;
+  text-shadow: none;
+  cursor: default;
+}
+
+#pane input:disabled {
+  pointer-events: none;
+}
+
+#pane svg {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#pane path {
+  fill: none;
+  stroke: var(--flame);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+#pane p {
+  position: absolute;
+  inset: auto 0 0;
+  max-width: none;
+  margin: 0;
+  padding: 11px 24px 14px;
+  border-top: 1px solid rgb(226 240 233 / 0.16);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--dim);
+}
+
+/* What the pane would cover waits until it is gone. */
+#question > :not(h1, #pane),
+#lit {
+  transition: opacity 0.35s, visibility 0s;
+}
+
+#ask:has(.open) :is(#question > :not(h1, #pane), #lit) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+#lit {
+  position: absolute;
+  bottom: clamp(20px, 3.6vh, 38px);
+  color: var(--dim);
+  text-shadow: 0 0 12px var(--night), 0 0 4px var(--night);
+}
+
+/* Travel */
+
+#travel > div {
+  position: absolute;
+  bottom: 12vh;
+}
+
+#when {
+  font: 400 clamp(52px, 6.2vw, 122px) / 1 var(--type);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#far {
+  margin: 12px 0 26px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#tags {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#tags li {
+  position: absolute;
+  left: 16px;
+  top: -14px;
+  font-size: 1.15em;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.7s;
+  text-shadow: 0 0 10px var(--night), 0 0 3px var(--night);
+}
+
+#tags li.lit {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
+/* Two names on one spot cannot be read, so the older one leaves at once. */
+#tags li.gone {
+  transition-duration: 0.12s;
+}
+
+#tags span {
+  display: block;
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--flame);
+}
+
+/* Arrive */
+
+#arrive > div {
+  position: absolute;
+  top: 50%;
+  translate: 0 -48%;
+  width: min(45vw, 800px);
+}
+
+#facts {
+  margin-top: 2.2vh;
+}
+
+#dates,
+#back {
+  margin-top: 1.4vh;
+  color: var(--dim);
+}
+
+#arrive .actions {
+  margin: 4vh 0;
+}
+
+#others {
+  color: var(--dim);
+  font-size: 0.9em;
+}
+
+#others:not(:has(li)) {
+  display: none;
+}
+
+#others li {
+  margin-top: 5px;
+}
+
+#others button {
+  color: var(--glass);
+}
+
+#home {
+  position: fixed;
+  left: 0;
+  top: 0;
+  font-size: 0.85em;
+  line-height: 1.35;
+  color: var(--dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgb(255 201 138 / 0.75);
+  border-radius: 50%;
+}
+
+/* Above or below its ring, whichever is away from the star's round side. */
+#home span {
+  position: absolute;
+  left: -13px;
+  bottom: 22px;
+  width: 10.8em;
+}
+
+#home.low span {
+  top: 22px;
+  bottom: auto;
+}
+
+[data-stage="arrive"] #home {
+  opacity: 1;
+  transition-delay: 0.8s;
+}
+
+/* Write: the paper sleeve a plate was kept in, filled in by hand. */
+
+#jacket {
+  position: absolute;
+  top: 50%;
+  translate: 0 -47%;
+  width: min(43vw, 690px);
+  padding: 26px 40px 22px;
+  /* 800 pixels high when filled in, and smaller where that is too much. */
+  zoom: min(1, tan(atan2(91vh, 800px)));
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  font-size: 18px;
+  rotate: -0.5deg;
+  box-shadow: 0 26px 90px rgb(0 0 0 / 0.65), 0 0 70px rgb(213 219 214 / 0.12);
+}
+
+.printed {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgb(27 42 74 / 0.35);
+}
+
+.printed b {
+  font: 400 29px/1.15 var(--type);
+}
+
+.ink {
+  display: block;
+  margin-top: 12px;
+}
+
+.ink span,
+legend {
+  font-size: 16.5px;
+  color: rgb(27 42 74 / 0.78);
+}
+
+.ink input,
+.ink textarea {
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid rgb(27 42 74 / 0.35);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 50px/1.12 var(--hand);
+  resize: none;
+  scrollbar-width: none;
+}
+
+.ink textarea {
+  font-size: 34px;
+  line-height: 40px;
+  border: 0;
+  background: repeating-linear-gradient(transparent 0 38px, rgb(27 42 74 / 0.2) 38px 40px) local;
+}
+
+.ink input:focus,
+.ink textarea:focus {
+  outline: none;
+  background-color: rgb(255 255 255 / 0.45);
+}
+
+#jacket fieldset {
+  margin-top: 13px;
+}
+
+#jacket input[type="radio"] {
+  appearance: none;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px solid rgb(27 42 74 / 0.6);
+  border-radius: 50%;
+}
+
+#jacket input[type="radio"]:checked {
+  border-color: var(--emulsion);
+  background: radial-gradient(circle, var(--emulsion) 52%, transparent 60%);
+}
+
+#jacket :focus-visible {
+  outline-color: var(--ink);
+}
+
+#gift {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 30px;
+}
+
+#gift legend {
+  float: left;
+  width: 100%;
+}
+
+/* The chosen amount is ringed in ink, like the star on the plate. */
+#gift label {
+  position: relative;
+  padding: 2px 4px;
+  font: 400 33px/1.2 var(--type);
+  cursor: pointer;
+}
+
+#gift input[type="radio"] {
+  position: absolute;
+  inset: -3px -15px;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+#gift input[type="radio"]:focus-visible {
+  outline: none;
+}
+
+#gift input[type="radio"]:checked {
+  border: 2.5px solid var(--ink);
+  border-radius: 54% 46% 58% 42% / 46% 57% 43% 54%;
+  background: none;
+  rotate: -5deg;
+}
+
+#other {
+  position: relative;
+  width: 3.1em;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgb(27 42 74 / 0.35);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+#other::placeholder {
+  color: rgb(27 42 74 / 0.5);
+}
+
+#other:focus {
+  outline: none;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.line small {
+  font-size: 16px;
+  color: rgb(27 42 74 / 0.74);
+}
+
+#jacket .actions {
+  margin: 17px 0 11px;
+}
+
+#jacket button:not(.quiet) {
+  background: var(--ink);
+  color: #f3f4ee;
+  box-shadow: none;
+}
+
+#jacket button:not(.quiet):hover {
+  background: #2b4070;
+}
+
+#jacket .quiet {
+  text-decoration-color: rgb(27 42 74 / 0.4);
+}
+
+#jacket .quiet:hover {
+  color: #2b4070;
+}
+
+#jacket .fine {
+  font-size: 15.5px;
+  color: rgb(27 42 74 / 0.78);
+}
+
+#jacket .trouble {
+  margin-bottom: 10px;
+  color: #8c2f17;
+}
+
+/* Expose */
+
+#progress {
+  position: absolute;
+  top: 50%;
+  width: min(40vw, 700px);
+  font: 400 clamp(30px, 2.9vw, 56px) / 1.14 var(--type);
+}
+
+/* The dark room, with the plate on the light table. */
+
+[data-stage="room"] #sky {
+  opacity: 0;
+  transition: none;
+}
+
+/* Under the white veil the change from the star to its negative is instant. */
+[data-stage="room"] #room {
+  transition: none;
+}
+
+#room {
+  display: grid;
+  grid-template-columns: auto minmax(330px, 440px);
+  justify-content: center;
+  align-content: center;
+  align-items: start;
+  gap: clamp(30px, 4vw, 84px);
+  padding-top: 5vh;
+  background: radial-gradient(ellipse 60% 70% at 38% 50%, #18202a, var(--night) 75%);
+}
+
+#table {
+  display: grid;
+  gap: 16px;
+}
+
+#plate {
+  display: block;
+  height: min(80vh, 45vw);
+  aspect-ratio: 5 / 4;
+  transform-origin: 0 0;
+  box-shadow: 0 0 150px rgb(213 219 214 / 0.28), 0 18px 50px rgb(0 0 0 / 0.6);
+}
+
+#strip {
+  display: flex;
+  gap: 14px;
+  /* As wide as the plate above it, however many there are. */
+  width: 0;
+  min-width: 100%;
+  padding-bottom: 6px;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+
+#strip:empty {
+  display: none;
+}
+
+#table:has(#strip li) #plate {
+  height: min(66vh, 45vw);
+}
+
+#strip button {
+  display: block;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--dim);
+  font-size: 15.5px;
+  text-align: left;
+}
+
+#strip canvas {
+  display: block;
+  width: 108px;
+  margin-bottom: 5px;
+  opacity: 0.62;
+  transition: opacity 0.2s;
+}
+
+#strip button:hover canvas,
+#strip [aria-current="true"] canvas {
+  opacity: 1;
+}
+
+#strip [aria-current="true"] {
+  color: var(--glass);
+}
+
+#notes {
+  max-height: 82vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.9s;
+}
+
+#room.settling #notes,
+#room.settling #strip {
+  opacity: 0;
+  transition: none;
+}
+
+header {
+  transition: opacity 0.9s;
+}
+
+body:has(#room.settling) header {
+  opacity: 0;
+  transition: none;
+}
+
+#sample {
+  margin-bottom: 14px;
+  color: var(--flame);
+  font-size: 17px;
+}
+
+#title {
+  font-size: clamp(32px, 2.9vw, 56px);
+}
+
+#given {
+  margin: 14px 0 22px;
+}
+
+#notes .fine {
+  margin-top: 10px;
+}
+
+#notes .more {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  margin: 18px 0;
+  font-size: 18px;
+}
+
+#notes .more button,
+#ahead button {
+  font-size: 18px;
+}
+
+#top-up {
+  padding: 15px 0;
+  font-size: 18.5px;
+  border: solid rgb(213 219 214 / 0.2);
+  border-width: 1px 0;
+}
+
+#top-up p {
+  margin: 0;
+}
+
+#extra {
+  width: 2.6em;
+  padding: 2px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--dim);
+  border-radius: 0;
+  background: none;
+  color: var(--flame);
+  font: inherit;
+  text-align: center;
+}
+
+#extra:focus {
+  outline: none;
+  border-color: var(--flame);
+}
+
+.either {
+  margin-top: 6px;
+  color: var(--dim);
+}
+
+.either label {
+  position: relative;
+  cursor: pointer;
+  text-decoration: underline 1px rgb(213 219 214 / 0.35);
+  text-underline-offset: 0.24em;
+  transition: color 0.2s;
+}
+
+.either input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: inherit;
+}
+
+.either label:is(:hover, :has(:checked)) {
+  color: var(--flame);
+  text-decoration-color: currentColor;
+}
+
+#top-up button {
+  margin-left: 8px;
+  padding: 4px 14px 5px;
+  font-size: 17px;
+}
+
+#ahead {
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+details {
+  font-size: 17px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--flame);
+}
+
+code {
+  display: block;
+  margin-top: 8px;
+  font: 14px/1.4 Consolas, "Cascadia Mono", monospace;
+  overflow-wrap: anywhere;
+}
+
+#copy-address {
+  font-size: inherit;
+}
+
+/* How it works */
+
+.reading {
+  overflow: auto;
+}
+
+.reading header {
+  position: absolute;
+}
+
+article {
+  padding: 26vh var(--edge) 12vh;
+  background: linear-gradient(transparent 30vh, var(--night) 96vh), url("/sky/milkyway.jpg") 50% 0 / auto 122vh no-repeat, var(--night);
+}
+
+article h1 {
+  max-width: 13em;
+  margin-bottom: 20vh;
+}
+
+article > section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px clamp(24px, 4vw, 80px);
+  max-width: 1500px;
+  padding: 46px 0 64px;
+  border-top: 1px solid rgb(213 219 214 / 0.2);
+}
+
+article h2 {
+  font-size: clamp(30px, 2.7vw, 50px);
+}
+
+article section > div {
+  grid-column: 2;
+  max-width: 41em;
+}
+
+article h2 + div {
+  grid-row: 1;
+}
+
+article p + p,
+article table + p,
+article figure + p {
+  margin-top: 1.1em;
+}
+
+article table {
+  width: 100%;
+  margin: 1.6em 0;
+  border-collapse: collapse;
+}
+
+article caption {
+  padding-bottom: 8px;
+  text-align: left;
+  color: var(--dim);
+}
+
+article th {
+  font-weight: 400;
+  text-align: left;
+}
+
+article th,
+article td {
+  padding: 7px 0;
+  border-bottom: 1px solid rgb(213 219 214 / 0.16);
+}
+
+article td {
+  color: var(--flame);
+}
+
+article figure {
+  margin: 2em 0 0;
+  padding: 26px 30px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+article figure code {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+article figure span {
+  font-size: 17px;
+  color: rgb(27 42 74 / 0.8);
+}
+
+article figcaption {
+  padding-top: 14px;
+  border-top: 1px solid rgb(27 42 74 / 0.3);
+  font-size: 18px;
+}
+
+article #plate {
+  width: 100%;
+  height: auto;
+  margin: 2em 0 1em;
+  box-shadow: 0 0 110px rgb(213 219 214 / 0.2);
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 36px;
+}
+
+.sides h3 {
+  margin: 0 0 10px;
+  font: 400 25px/1.2 var(--type);
+  color: var(--flame);
+}
+
+.sides li {
+  padding: 6px 0;
+  border-top: 1px solid rgb(213 219 214 / 0.16);
+}
+
+.credits p {
+  font-size: 17px;
+  color: var(--dim);
+}
+
+/* For hospices: a book on a dark desk */
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(300px, 4fr) minmax(0, 9fr);
+  gap: clamp(30px, 5vw, 100px);
+  align-items: start;
+  max-width: 1720px;
+  padding: 19vh var(--edge) 10vh;
+}
+
+body:has(.desk) {
+  background: radial-gradient(ellipse 60% 80% at 70% 40%, #18202a, transparent 75%) fixed var(--night);
+}
+
+.desk h1 {
+  font-size: clamp(38px, 3.6vw, 70px);
+}
+
+.beside p {
+  margin-top: 1.1em;
+}
+
+.beside button {
+  margin: 14px 0 6px;
+}
+
+.book {
+  position: relative;
+  padding: 36px clamp(30px, 3.4vw, 64px) 40px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 26px 90px rgb(0 0 0 / 0.65), 0 0 90px rgb(213 219 214 / 0.14);
+}
+
+.book :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Paper tabs, the open one of the same sheet as the page. */
+#tabs {
+  position: absolute;
+  bottom: 100%;
+  left: clamp(18px, 2vw, 40px);
+  display: flex;
+  gap: 5px;
+}
+
+#tabs label {
+  position: relative;
+  padding: 9px 22px 8px;
+  border-radius: 6px 6px 0 0;
+  background: #aeb3aa;
+  color: var(--ink);
+  font: 400 21px/1.3 var(--type);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 -9px 12px -9px rgb(0 0 0 / 0.4);
+  transition: background 0.2s;
+}
+
+#tabs label:hover {
+  background: #c6cac1;
+}
+
+#tabs label:has(:checked) {
+  margin-top: -5px;
+  background: var(--paper);
+  box-shadow: none;
+}
+
+#tabs input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: inherit;
+}
+
+#sum {
+  margin-bottom: 24px;
+  font: 400 clamp(25px, 1.9vw, 34px) / 1.25 var(--type);
+  letter-spacing: normal;
+}
+
+.book table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book table:has(tbody:empty) {
+  display: none;
+}
+
+.book th {
+  padding: 0 12px 8px 0;
+  border-bottom: 1px solid rgb(27 42 74 / 0.45);
+  font-size: 16.5px;
+  text-align: left;
+  color: rgb(27 42 74 / 0.78);
+}
+
+.book td {
+  height: 62px;
+  padding: 4px 12px 4px 0;
+  border-bottom: 1px solid rgb(27 42 74 / 0.2);
+  line-height: 1.25;
+}
+
+.book td:first-child {
+  width: 58px;
+}
+
+.book i {
+  display: block;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--emulsion);
+  box-shadow: 0 0 0 5px rgb(20 23 26 / 0.1);
+}
+
+.book b {
+  font: 400 25px/1.15 var(--type);
+}
+
+.book td:nth-child(3) {
+  font: 400 25px/1 var(--type);
+}
+
+.book small {
+  display: block;
+  font-size: 15.5px;
+  color: rgb(27 42 74 / 0.75);
+}
+
+.book .quiet {
+  margin-top: 20px;
+  text-decoration-color: rgb(27 42 74 / 0.4);
+}
+
+.book .quiet:hover,
+.book a:hover {
+  color: #2b4070;
+}
+
+.book a {
+  text-decoration-color: rgb(27 42 74 / 0.4);
+}
+
+.hidden {
+  position: absolute;
+  clip-path: inset(50%);
+}
