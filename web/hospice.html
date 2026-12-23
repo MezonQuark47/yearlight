@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yearlight for hospices</title>
+    <meta name="description" content="The gift book of a hospice: what came in, when, and for which star, read straight from the public ledger." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/hospice.ts"></script>
+  </head>
+  <body class="reading">
+    <header>
+      <a class="brand" href="./">Yearlight</a>
+      <nav>
+        <a href="./">Find a star</a>
+        <a href="about.html">How it works</a>
+      </nav>
+    </header>
+
+    <main class="desk">
+      <div class="beside">
+        <h1>The gift book</h1>
+        <p>
+          This is what a hospice sees. Every payment carries the number of a star, so the book writes itself from the
+          public ledger. There is nothing to install and no list of names to look after.
+        </p>
+        <p>
+          Gifts sent to a star from an ordinary wallet are in here too, even if the giver has never seen this site.
+        </p>
+        <p><button type="button" id="save" disabled>Save as a spreadsheet</button></p>
+        <p class="fine">Test lumens, invented causes. Nobody real is behind these accounts.</p>
+      </div>
+
+      <section class="book" aria-live="polite">
+        <fieldset id="tabs" aria-label="Whose book"></fieldset>
+        <h2 id="sum">Opening the book.</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="hidden">Size</span></th>
+              <th scope="col">Star</th>
+              <th scope="col">Lumens</th>
+              <th scope="col">Given</th>
+              <th scope="col">By</th>
+            </tr>
+          </thead>
+          <tbody id="entries"></tbody>
+        </table>
+        <button type="button" class="quiet" id="older" hidden>Turn back a page</button>
+      </section>
+    </main>
+  </body>
+</html>
