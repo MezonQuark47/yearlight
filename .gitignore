@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+test_snapshots/
+.keys/
+web/public/deployments/local.json
+catalogue/source/*
+!catalogue/source/cns5.csv
+!catalogue/source/constellations_roman87.dat
