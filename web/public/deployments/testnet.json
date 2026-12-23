@@ -1,0 +1,27 @@
+{
+  "network": "testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "friendbot": "https://friendbot.stellar.org",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "contract": "CAMQMWG4AB5NVUGXRLCWYBFMB235LXGDSI77UPZRPUECSLPXLYYA5CKB",
+  "causes": [
+    {
+      "account": "GA2CAUMCSVBB4CPIDUSA7P2AYRMHTKUQYHFBW4MSIAP5L7XJPO4QCIR6",
+      "name": "Demo hospice",
+      "about": "Beds, nurses and quiet rooms"
+    },
+    {
+      "account": "GDJRJYZVGWLX3K46V46XV7NLNX3RKCJNYFQUIGEL6DZ2PS6N2SZ5MAXH",
+      "name": "Demo night nurses",
+      "about": "Somebody at home until morning"
+    },
+    {
+      "account": "GANZQYLZTQBSSE6KZO6D4AQD7UEO6NMHULXUA25NUDWQTQB6LML4LK22",
+      "name": "Demo children's hospice",
+      "about": "For families with a very ill child"
+    }
+  ],
+  "example": "rQbupcs7280yneSRE80Q2hwA2VbtTOy05co1WfwM1kI.TmFuYSBSdXRoCllvdSBhbmQgR3JhbmRhZCBkYW5jZWQgdW50aWwgdGhlIGJhbmQgd2VudCBob21lLg"
+}
