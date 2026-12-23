@@ -11,6 +11,9 @@ light-year further, at another star, and the family can add the next plate.
 **[Open Yearlight](https://mezonquark47.github.io/yearlight/)**: it runs on Stellar's test network, so
 there is nothing to install and no wallet is needed.
 
+**[Watch the film](https://youtu.be/0KXBDl2Sa0g)**: 82 seconds of the real site, with a real payment on the
+test network.
+
 | On the test network | |
 | --- | --- |
 | The contract | [`CAMQMWG4AB5NVUGXRLCWYBFMB235LXGDSI77UPZRPUECSLPXLYYA5CKB`](https://stellar.expert/explorer/testnet/contract/CAMQMWG4AB5NVUGXRLCWYBFMB235LXGDSI77UPZRPUECSLPXLYYA5CKB) |
