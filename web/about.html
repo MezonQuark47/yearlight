@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Yearlight works</title>
+    <meta
+      name="description"
+      content="How Yearlight finds the star, where the gift goes, what is public and what is private, and what a hospice needs to take part."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/about.ts"></script>
+  </head>
+  <body class="reading">
+    <header>
+      <a class="brand" href="./">Yearlight</a>
+      <nav>
+        <a href="./">Find a star</a>
+        <a href="hospice.html">For hospices</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <h1>The light of every day you had with them is still on its way.</h1>
+
+        <section>
+          <h2>The light</h2>
+          <div>
+            <p>
+              On any day of anybody's life, sunlight falls on the garden, the street and the people in it, and some of it
+              goes back out to space. Hardly anything out there stops it. It moves on by one light-year each year, which is
+              where this site has its name from.
+            </p>
+            <p>
+              Our corner of the galaxy is full of stars, each a few light-days or light-weeks further out than the last. So
+              for a given day there is nearly
+              always one that its light is passing now, and next year there will be another.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>The star</h2>
+          <div>
+            <p>
+              We look through <span id="stars">4,106</span> stars of the Fifth Catalogue of Nearby Stars, all within 83
+              light-years. Their distances were measured from space, half of them to within 15 light-days. The site always
+              says how sure the date is.
+            </p>
+            <table>
+              <caption>
+                How far off tonight the nearest star usually is
+              </caption>
+              <tbody>
+                <tr><th scope="row">A day in 1945 to 1984</th><td>2 or 3 days</td></tr>
+                <tr><th scope="row">1985 to 1994</th><td>5 days</td></tr>
+                <tr><th scope="row">1995 to 2004</th><td>12 days</td></tr>
+                <tr><th scope="row">2005 to 2014</th><td>a month</td></tr>
+                <tr><th scope="row">2015 to 2022</th><td>four months or more</td></tr>
+              </tbody>
+            </table>
+            <p>
+              Light younger than four years has not met any star yet, and light from before about 1943 has left our
+              catalogue. In both cases the site suggests another day.
+            </p>
+            <p>
+              We do not name stars and we do not sell them. GJ 11346 stays GJ 11346. What is yours is the day.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>The gift</h2>
+          <div>
+            <p>
+              A gift is paid in lumens, the currency of the Stellar network, and goes from the giver's account to the
+              hospice's account in a single step. The contract in between checks the star and writes the plate. It never
+              holds the money, takes no fee, and cannot be changed by anybody, us included.
+            </p>
+            <figure id="anatomy">
+              <p><span id="account-name">The hospice's account</span><code id="account"></code></p>
+              <p><span id="number-name">The star's number in the catalogue</span><code id="number"></code></p>
+              <p><span>The star's own address at that hospice</span><code id="star-address"></code></p>
+              <figcaption>
+                Any wallet that understands M addresses can pay to a star directly. The lumens land in the hospice's
+                account, and the payment carries the number of the star.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section>
+          <h2>Year after year</h2>
+          <div>
+            <p>
+              On the next anniversary the light will be at another star. Open the private link then and add its plate, or
+              let somebody else in the family do it. The contract only accepts a star that is really in the catalogue,
+              that the light has had time to reach, and that lies further out than the last one. So a keepsake can never
+              get ahead of the light.
+            </p>
+            <canvas id="plate" role="img" aria-label="A photographic glass plate with black stars. One of them is ringed in ink, with a name and a few words beside it."></canvas>
+            <p class="fine">
+              The newest plate of <a id="example" href="./">our example</a>. The dots are the real stars around
+              <span id="example-star">it</span>. The person is invented.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>What others can see</h2>
+          <div class="sides">
+            <div>
+              <h3>On the public ledger</h3>
+              <ul>
+                <li>the day, the stars and the date of every plate</li>
+                <li>the amounts, and the accounts that gave and received them</li>
+                <li>a sealed print of the name and the words, which cannot be turned back into them</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Only in the private link</h3>
+              <ul>
+                <li>the name</li>
+                <li>the words</li>
+                <li>the key that allows new plates</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <p>
+              All that is private stands after the # in the link, a part that browsers keep to themselves and never send to
+              a server. Whoever has the link can read the words and add plates, so give it only to people you trust. If
+              every copy is lost, nobody can bring it back. We do not have one.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>For hospices</h2>
+          <div>
+            <p>
+              Many hospices hold a "light up a life" evening in December: a name, a light, a gift. Yearlight is that evening
+              for every other night of the year, and it comes round again by itself, because next year there is a new star
+              to light.
+            </p>
+            <p>
+              A hospice needs one Stellar account and nothing else. Gifts arrive within seconds and in full. Every gift is
+              on record with its star and its keepsake, so gifts for the same person can be put together without anybody
+              handing over a name. <a href="hospice.html">The gift book</a> shows it for our demo causes.
+            </p>
+            <p>
+              Whoever runs the contract can list a cause or close it to new gifts, and has no other power.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Not yet real</h2>
+          <div>
+            <p>
+              This is a demo on Stellar's test network. The lumens are worthless, the three causes are made up, and test
+              networks are wiped from time to time, keepsakes included.
+            </p>
+          </div>
+        </section>
+
+        <section class="credits">
+          <h2>Thanks</h2>
+          <div>
+            <p>
+              Stars: Golovin and others, <a href="https://doi.org/10.1051/0004-6361/202244250">The Fifth Catalogue of Nearby Stars</a> (2023), CC BY 4.0. Star
+              names and the far sky: <a href="https://codeberg.org/astronexus/hyg">HYG database</a> by David Nash, CC BY-SA 4.0. Milky Way photograph:
+              <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a>, CC BY 4.0, with the bright stars taken out. Town lights:
+              <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Coastlines: Natural Earth. Constellation borders: Roman (1987).
+              Type: Noto Serif Display and Licorice, SIL Open Font License.
+            </p>
+          </div>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
