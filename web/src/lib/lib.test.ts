@@ -69,6 +69,11 @@ describe("the catalogue", () => {
     expect(aboutDay(dayFrom(2024, 6, 14)!, TONIGHT, gap(2024))).toBe("A Friday. Its light has not met a star yet.");
   });
 
+  it("has no star brighter than Sirius", () => {
+    const [brightest] = [...catalogue.stars].sort((a, b) => a.mag - b.mag);
+    expect(brightest!.name).toBe("Sirius");
+  });
+
   it("knows the neighbours", () => {
     const [first] = catalogue.stars;
     expect(first).toMatchObject({ number: 3591, name: "Proxima Centauri", constellation: "Centaurus" });

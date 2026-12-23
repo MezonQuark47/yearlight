@@ -28,6 +28,12 @@ const MAX_ERROR_DAYS = 60;
 const MAX_ERROR_DAYS_BRIGHT = 400;
 const NAKED_EYE = 6;
 
+/**
+ * GJ 10212 is known to 68 days. It came in when a faulty colour made it look bright, and it stays:
+ * the contract on the ledger knows this list by its root and would refuse every star if one were missing.
+ */
+const STAYS = 397;
+
 interface Neighbour {
   number: number;
   name: string;
@@ -60,6 +66,14 @@ const kelvinFromGaia = (colour: number) =>
 /** The same from B - V, after Ballesteros (2012). */
 const kelvinFromBV = (bv: number) => 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62));
 
+/** The usual G - RP colour of a red dwarf by its absolute magnitude: medians of the catalogue itself. */
+const usualColour = (absolute: number) =>
+  interpolate([[8, 0.95], [9, 1.07], [10, 1.15], [11, 1.21], [12, 1.27], [13, 1.35], [14, 1.43], [15, 1.52]], absolute);
+
+/** Beside a close companion Gaia takes in the light of both, and the star comes out redder than any star is. */
+const believable = (colour: number, absolute: number) =>
+  absolute > 7.5 && colour > usualColour(absolute) + 0.25 ? usualColour(absolute) : colour;
+
 /** What an eye sees (V) from what Gaia measures (G), after Riello et al. (2021), table C.2. */
 function visualFromGaia(g: number, colour: number): number {
   const bpRp = 1.35 * colour + 0.55 * colour ** 2 + 0.32 * colour ** 3;
@@ -91,8 +105,8 @@ function readNeighbour(row: Row): Neighbour | null {
   if (!row.parallax || !row.g_mag_resulting || !row.g_rp_resulting) return null;
   const parallax = Number(row.parallax);
   const g = Number(row.g_mag_resulting);
-  const colour = Number(row.g_rp_resulting);
   const absolute = g + 5 * Math.log10(parallax / 100);
+  const colour = believable(Number(row.g_rp_resulting), absolute);
   const brownDwarf = absolute > 15.5 && colour > 1.3;
   const whiteDwarf = absolute > 10 && colour < 0.9;
   if (brownDwarf || whiteDwarf) return null;
@@ -108,12 +122,13 @@ function readNeighbour(row: Row): Neighbour | null {
   const mag = named ? Number(named.mag) : visual;
   // One more day covers time zones and the motion of stars with no measured speed.
   const errorDays = Math.ceil(sigmaDays) + 1;
-  if (errorDays > (mag < NAKED_EYE ? MAX_ERROR_DAYS_BRIGHT : MAX_ERROR_DAYS)) return null;
+  const number = Number(row.cns5_id);
+  if (errorDays > (mag < NAKED_EYE ? MAX_ERROR_DAYS_BRIGHT : MAX_ERROR_DAYS) && number !== STAYS) return null;
 
   const dec = Number(row.dec) + (Number(row.pmdec) * years) / 3.6e6;
   const ra = (Number(row.ra) + (Number(row.pmra) * years) / 3.6e6 / Math.cos((dec * Math.PI) / 180) + 360) % 360;
   return {
-    number: Number(row.cns5_id),
+    number,
     name: (named && traditionalName(named)) || `GJ ${row.gj_id}`,
     component: row.component_id ?? "",
     ra,
