@@ -522,6 +522,12 @@ nav {
   margin-top: 2.2vh;
 }
 
+/* The star is at 70% of the width and the Sun always 48.4% of the height to its left, so the lines end before it. */
+#facts,
+#dates {
+  max-width: calc(70vw - 48.4vh - 40px - var(--edge));
+}
+
 #dates,
 #back {
   margin-top: 1.4vh;
@@ -577,7 +583,8 @@ nav {
   position: absolute;
   left: -13px;
   bottom: 22px;
-  width: 10.8em;
+  width: 7em;
+  text-wrap: balance;
 }
 
 #home.low span {
