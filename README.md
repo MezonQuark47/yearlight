@@ -44,11 +44,12 @@ What to try:
 
 **A star has an address.** Stellar accounts can carry a number, and that is how exchanges tell their
 customers apart. Here the account is the hospice's and the number is the star's: `M…` for Vega at
-one hospice, another `M…` for Vega at the next. The lumens land in the hospice's own account, and the
-network's record of the payment carries the star. A hospice needs no software for this:
-[its gift book](web/hospice.html) is read from the public history, and so are gifts from somebody who
-has never seen this site and pays to a star from any wallet that knows `M` addresses. If the hospice
-is itself a contract, the same works with `W…` addresses (CAP-84).
+one hospice, another `M…` for Vega at the next. The lumens land in the hospice's own account, and
+the network's record of the payment carries the star. A hospice needs no software for this: [its
+gift book](https://mezonquark47.github.io/yearlight/hospice.html) is read from the public history,
+and so are gifts from somebody who has never seen this site and pays to a star from any wallet that
+knows `M` addresses. If the hospice is itself a contract, the same works with `W…` addresses
+(CAP-84).
 
 **The contract is a clock and a map, not a till.** It never holds a lumen, and there is no fee. One
 call checks the star, moves the gift from giver to hospice, and writes the plate, or does nothing at
