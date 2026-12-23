@@ -98,7 +98,7 @@ We do not name stars and do not sell them.
 ## How the star is found
 
 The stars come from the [Fifth Catalogue of Nearby Stars](https://doi.org/10.1051/0004-6361/202244250):
-4,106 of them within 83 light-years, 293 of which can be seen without a telescope. A star's distance
+4,106 of them within 83 light-years, 292 of which can be seen without a telescope. A star's distance
 is stored as days of light travel together with its error, and the site shows both. Half of the
 errors are 15 days or less.
 
